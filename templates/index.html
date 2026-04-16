@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Downlezx - Download Fácil</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-purple: #b026ff;
+            --neon-purple-glow: rgba(176, 38, 255, 0.4);
+            --bg-dark-start: #020617;
+            --bg-dark-end: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-dark-start) 0%, var(--bg-dark-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background animated blur spheres for extra depth */
+        .bg-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            animation: pulse 8s infinite alternate;
+        }
+        .sphere-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--neon-purple);
+            opacity: 0.15;
+            top: -100px;
+            left: -100px;
+        }
+        .sphere-2 {
+            width: 400px;
+            height: 400px;
+            background: #4f46e5;
+            opacity: 0.1;
+            bottom: -150px;
+            right: -100px;
+            animation-delay: -4s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.1; }
+            100% { transform: scale(1.2) translate(30px, -30px); opacity: 0.2; }
+        }
+
+        /* Centralized Card */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 440px;
+            z-index: 10;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.4s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(176, 38, 255, 0.25);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), 0 0 30px rgba(176, 38, 255, 0.1);
+        }
+
+        /* Header (Identificação) */
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+        .logo-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(176,38,255,0.2), rgba(176,38,255,0.05));
+            border: 1px solid rgba(176, 38, 255, 0.3);
+            margin-bottom: 20px;
+            color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(176, 38, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .card:hover .logo-icon {
+            transform: scale(1.05) rotate(-5deg);
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* Format Selector Toggle */
+        .format-selector {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 6px;
+            margin-bottom: 24px;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.03);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .format-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+        .format-btn.active {
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255,255,255,0.3);
+        }
+        .active-bg {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            width: calc(50% - 6px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .mp3-active .active-bg {
+            transform: translateX(100%);
+        }
+
+        /* Input Field */
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 32px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 0 16px;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .input-group.focused {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 0 3px rgba(176, 38, 255, 0.15), inset 0 2px 5px rgba(0,0,0,0.3);
+            background: rgba(0, 0, 0, 0.4);
+        }
+        .input-icon {
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            margin-right: 12px;
+            transition: color 0.3s ease;
+        }
+        .input-group.focused .input-icon {
+            color: var(--neon-purple);
+        }
+        .url-input {
+            width: 100%;
+            padding: 16px 0;
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 15px;
+            outline: none;
+        }
+        .url-input::placeholder {
+            color: rgba(148, 163, 184, 0.5);
+            font-weight: 300;
+        }
+
+        /* Call to Action Button */
+        .cta-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--neon-purple) 0%, #7e22ce 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px var(--neon-purple-glow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transform: skewX(-20deg);
+            transition: all 0.6s ease;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px var(--neon-purple-glow);
+        }
+        .cta-btn:active {
+            transform: translateY(1px);
+        }
+        .cta-btn:hover::before {
+            left: 200%;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <!-- Decorative subtle background glow -->
+    <div class="bg-sphere sphere-1"></div>
+    <div class="bg-sphere sphere-2"></div>
+
+    <div class="card">
+        <div class="header">
+            <div class="logo-icon">
+                <!-- SVG Ícone Download -->
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </div>
+            <h1>Downlezx</h1>
+            <p>Escolha o formato, cole o link e inicie o download da sua playlist rapidamente.</p>
+        </div>
+
+        <!-- Sistema de Seleção Toggle Minimalista -->
+        <div class="format-selector" id="format-selector">
+            <div class="active-bg"></div>
+            <button class="format-btn active" onclick="setFormat('mp4')" aria-label="Selecionar formato MP4">MP4</button>
+            <button class="format-btn" onclick="setFormat('mp3')" aria-label="Selecionar formato MP3">MP3</button>
+        </div>
+
+        <!-- Input de Link com Ícone de Corrente -->
+        <div class="input-wrapper">
+            <div class="input-group" id="input-group">
+                <div class="input-icon">
+                    <!-- SVG Ícone Chain (Corrente) -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                    </svg>
+                </div>
+                <!-- Highlight de borda acionado via JS ou :focus-within (já com fallback focus-within mas reforçado em JS) -->
+                <input type="url" id="link-input" class="url-input" placeholder="Cole o link da playlist do YouTube aqui..." required autocomplete="off">
+            </div>
+        </div>
+
+        <!-- Call to Action (CTA) Em destaque -->
+        <button class="cta-btn" id="cta-btn">
+            <span>BAIXAR PLAYLIST</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
+
+        <!-- Progress Container (Invisivel por padrao) -->
+        <div id="progress-container" style="display: none; margin-top: 24px;">
+            <p id="progress-text" style="color: var(--text-secondary); font-size: 14px; text-align: center; margin-bottom: 12px; font-weight: 500;">
+                Iniciando Worker...
+            </p>
+            <div style="width: 100%; height: 8px; background: rgba(0,0,0,0.3); border-radius: 4px; overflow: hidden; border: 1px solid var(--card-border); box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);">
+                <div id="progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--neon-purple), #d946ef); transition: width 0.4s ease, box-shadow 0.4s ease; box-shadow: 0 0 10px var(--neon-purple-glow);"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFormat = 'mp4';
+
+        // Toggle Logic para MP4/MP3
+        function setFormat(format) {
+            currentFormat = format;
+            const selector = document.getElementById('format-selector');
+            const btns = document.querySelectorAll('.format-btn');
+            
+            if (format === 'mp3') {
+                selector.classList.add('mp3-active');
+                btns[0].classList.remove('active');
+                btns[1].classList.add('active');
+            } else {
+                selector.classList.remove('mp3-active');
+                btns[1].classList.remove('active');
+                btns[0].classList.add('active');
+            }
+        }
+
+        // Focus State Logic para o Input
+        const inputElement = document.getElementById('link-input');
+        const inputGroup = document.getElementById('input-group');
+
+        inputElement.addEventListener('focus', () => {
+            inputGroup.classList.add('focused');
+        });
+
+        inputElement.addEventListener('blur', () => {
+            inputGroup.classList.remove('focused');
+        });
+
+        // AJAX Polling Logic para Downloads em Backgroud via Celery
+        const ctaBtn = document.getElementById('cta-btn');
+        const progressContainer = document.getElementById('progress-container');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        let pollingInterval = null;
+
+        ctaBtn.addEventListener('click', async () => {
+            const url = inputElement.value.trim();
+            if(!url) {
+                alert("Por favor, cole um link válido do YouTube.");
+                return;
+            }
+
+            // Mudar UI para estado "Carregando"
+            ctaBtn.style.display = 'none';
+            progressContainer.style.display = 'block';
+            progressText.innerText = "Enviando tarefa para a fila...";
+            progressBar.style.width = '5%';
+
+            try {
+                // Iniciar a Task
+                const response = await fetch('/api/download/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ url: url, format: currentFormat })
+                });
+                
+                const data = await response.json();
+
+                if(response.ok && data.task_id) {
+                    // Task iniciada com sucesso. Iniciar o polling!
+                    startPolling(data.task_id);
+                } else {
+                    throw new Error(data.error || "Erro desconhecido ao iniciar o download.");
+                }
+
+            } catch(e) {
+                handleError(e.message);
+            }
+        });
+
+        function startPolling(taskId) {
+            pollingInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`/api/download/${taskId}/status/`);
+                    const data = await response.json();
+                    
+                    // Atualizar mensagens e barra
+                    let pct = 5;
+                    if(data.total > 0) {
+                        pct = Math.max(5, Math.round((data.current / data.total) * 100));
+                    }
+                    if(data.state === 'SUCCESS') pct = 100;
+
+                    progressBar.style.width = `${pct}%`;
+                    progressText.innerText = data.message;
+
+                    // Lidar com Conclusão ou Falha
+                    if (data.state === 'SUCCESS' || data.state === 'FAILURE') {
+                        clearInterval(pollingInterval);
+                        setTimeout(() => {
+                            // Voltar botao
+                            ctaBtn.style.display = 'flex';
+                            progressContainer.style.display = 'none';
+                            progressBar.style.width = '0%';
+                            inputElement.value = '';
+                        }, 5000); // mostrar o resultado final por 5 segundos antes de resetar a UI
+                    }
+
+                } catch(e) {
+                    console.error("Erro no polling", e);
+                }
+            }, 1000); // a cada 1 segundo
+        }
+
+        function handleError(msg) {
+            alert("Falha: " + msg);
+            ctaBtn.style.display = 'flex';
+            progressContainer.style.display = 'none';
+            progressBar.style.width = '0%';
+        }
+
+    </script>
+</body>
+</html>
