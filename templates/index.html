@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -37,6 +38,65 @@
             color: var(--text-main);
             overflow: hidden;
             position: relative;
+        }
+
+        /* Navbar Header */
+        .main-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 60px;
+            z-index: 50;
+        }
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 0 10px rgba(176, 38, 255, 0.4));
+        }
+        .brand-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--neon-purple);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--neon-purple-glow);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         /* Background animated blur spheres for extra depth */
@@ -261,6 +321,19 @@
     </style>
 </head>
 <body>
+    
+    <header class="main-header">
+        <div class="logo-container">
+            <!-- A imagem logo.png deverá ser colocada na pasta static/images/ -->
+            <img src="{% static 'images/logo.png' %}" alt="Downlezx Logo" class="brand-logo">
+            <span class="brand-text">Downlezx</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#">Sobre Nós</a>
+            <a href="#">Playlists</a>
+            <a href="#">Arquivo</a>
+        </nav>
+    </header>
 
     <!-- Decorative subtle background glow -->
     <div class="bg-sphere sphere-1"></div>
